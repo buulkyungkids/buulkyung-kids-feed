@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "title": "부울경 아이랑 알리미 — 1차 수집 공고",
-  "collected_at": "2026-12-24T14:02:58+09:00",
+  "collected_at": "2026-12-24T16:15:26+09:00",
   "count": 68,
   "sources": [
     {
@@ -11,7 +11,7 @@
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice",
       "status": "ok",
       "items_count": 15,
-      "elapsed_sec": 3.19,
+      "elapsed_sec": 2.57,
       "error": ""
     },
     {
@@ -21,7 +21,7 @@
       "url": "https://www.jsjland.co.kr/bbs/board.php?bo_table=id_notice",
       "status": "ok",
       "items_count": 4,
-      "elapsed_sec": 4.23,
+      "elapsed_sec": 2.32,
       "error": ""
     },
     {
@@ -31,7 +31,7 @@
       "url": "https://edenvalley.co.kr/Inc_board/Inc_List.asp?ConfigPID=1",
       "status": "ok",
       "items_count": 8,
-      "elapsed_sec": 6.45,
+      "elapsed_sec": 4.94,
       "error": ""
     },
     {
@@ -41,7 +41,7 @@
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100",
       "status": "ok",
       "items_count": 20,
-      "elapsed_sec": 3.4,
+      "elapsed_sec": 2.64,
       "error": ""
     },
     {
@@ -51,7 +51,7 @@
       "url": "https://park.kra.co.kr/visit/notice/busan",
       "status": "ok",
       "items_count": 21,
-      "elapsed_sec": 5.17,
+      "elapsed_sec": 3.83,
       "error": ""
     },
     {
@@ -61,7 +61,7 @@
       "url": "https://gtp.ghct.or.kr/board/commu01/list?reserveCk=&sorting=&showMainYn=N&siteid=&path=commu01&pageSize=20&pageIndex=1&searchBoardCategoryId=&boardId=BOARD_000000010&role=gaya",
       "status": "skipped_timeout",
       "items_count": 0,
-      "elapsed_sec": 11.1,
+      "elapsed_sec": 11.08,
       "error": "timeout (10s)"
     },
     {
@@ -71,7 +71,7 @@
       "url": "https://www.gimhae.go.kr/yes/json/exp/program/calendar.do",
       "status": "skipped_timeout",
       "items_count": 0,
-      "elapsed_sec": 10.42,
+      "elapsed_sec": 10.7,
       "error": "timeout (10s)"
     },
     {
@@ -81,7 +81,7 @@
       "url": "https://reserve.busan.go.kr/exprn/list",
       "status": "skipped_timeout",
       "items_count": 0,
-      "elapsed_sec": 10.32,
+      "elapsed_sec": 10.46,
       "error": "timeout (10s)"
     },
     {
@@ -136,7 +136,7 @@
       "published_at": "2026-12-24T09:44:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1669",
       "summary": "안녕하세요 가야랜드 엔젤파크입니다 12월 24일 목요일 회사 내부 사정으로 인하여 카페 이용이 불가함을 안내하여 드립니다 이용에 불편드려 대단히 죄송합니다",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_a2f20cc40d944abc",
@@ -148,7 +148,7 @@
       "published_at": "2026-12-23T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202304_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_7c91363177a67c01",
@@ -160,7 +160,7 @@
       "published_at": "2026-12-23T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202303_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_446c786cfe284536",
@@ -172,7 +172,7 @@
       "published_at": "2026-12-22T10:06:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1668",
       "summary": "안녕하세요 가야랜드 엔젤파크입니다 12월 22일 화요일 회사 내부 사정으로 인하여 카페 이용이 불가함을 안내하여 드립니다 이용에 불편드려 대단히 죄송합니다",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_5c62195cab5a1bd1",
@@ -184,7 +184,7 @@
       "published_at": "2026-12-22T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/242",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_bd17df27ec0efbb0",
@@ -196,7 +196,7 @@
       "published_at": "2026-12-20T09:33:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1667",
       "summary": "가야랜드 엔젤파크입니다 놀이동산 이용시간은 10:00 ~ 18:00 12월 20일 (일) 점검 중인 기종은 아래와 같습니다. < 12월 20일 점검 중 기종 안내> 1. 엔젤풍차 (관람차) : 점검 및 수리 ​ ​2. 카니발 ​ ※ 사용하신 티켓이나 자유이용권은 절대 환불 불가능합니다. 또한, 우천으로 인한 티켓 교환 환불은 절대 불가능합니다 이점 참고하시어 발권 부탁드리겠습니다",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_b360f9c8a78dc89b",
@@ -208,7 +208,7 @@
       "published_at": "2026-12-20T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202284_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_8ccf31fbe6bfbc15",
@@ -220,7 +220,7 @@
       "published_at": "2026-12-19T09:28:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1666",
       "summary": "가야랜드 엔젤파크입니다 놀이동산 이용시간은 10:00 ~ 18:00 12월 19일 (토) 점검 중인 기종은 아래와 같습니다. < 12월 19일 점검 중 기종 안내> 1. 엔젤풍차 (관람차) : 점검 및 수리 ​ 2. 이끼관 : 점검 및 수리 ​3. 카니발 ​ ※ 사용하신 티켓이나 자유이용권은 절대 환불 불가능합니다. 또한, 우천으로 인한 티켓 교환 환불은 절대 불가능합니다 이점 참고하시어…",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_0aec1126bc81d548",
@@ -232,7 +232,7 @@
       "published_at": "2026-12-19T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202280_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_2335136c04fff5b6",
@@ -244,7 +244,7 @@
       "published_at": "2026-12-18T09:30:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1665",
       "summary": "안녕하세요 가야랜드 엔젤파크입니다 12월 18일 금요일 회사 내부 사정으로 인하여 카페 이용이 불가함을 안내하여 드립니다 이용에 불편 드려 대단히 죄송합니다",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_6b6ad249589d9147",
@@ -256,7 +256,7 @@
       "published_at": "2026-12-18T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/241",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_2f2e92edd6a93d89",
@@ -268,7 +268,7 @@
       "published_at": "2026-12-18T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/240",
       "summary": "경주월드를 아껴주시는 고객 여러분께, 지난 7월 타임라이더 운행 중 발생한 일로 심려를 끼쳐드린 점 다시 한번 깊이 사과드립니다. 저희 경주월드는 지난 7월 16일 공지를 통해 약속드린 바와 같이, 강화된 '3중 안전 정밀 점검 체계'를 현장에 즉각 도입하여 운영해 왔습니다. 지난 5개월간 자체 일일 점검 강화는 물론, 법정 기준(연 2회)에 2회를 추가로 확대한 연 4회(분기별 1회)의…",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_182c9993bc74df41",
@@ -280,7 +280,7 @@
       "published_at": "2026-12-18T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202279_1641.do?menuId=park03_park032_park0323",
       "summary": "한국마사회 말박물관 제 3 회 발달장애 청소년 말그림 전시회에 참가 신청해 주신 모든 분들에게 깊은 감사의 말씀을 드립니다 . 심사를 거쳐 총 25 점의 작품을 다음과 같이 선정하였습니다 . 모든 작품을 다 전시하지 못하여 죄송하게 생각하며 선정된 작품은 2027 년 2 월 말박물관 기획전시실에서 개최될 \"나의 그림, 나의 드림\" 전시를 위해 내일 차례로 연락드릴 예정입니다 . 행복한 연말…",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_325dd5a6302272ba",
@@ -292,7 +292,19 @@
       "published_at": "2026-12-16T09:47:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1664",
       "summary": "안녕하세요 가야랜드 엔젤파크입니다 12월 16일 수요일 회사 내부 사정으로 인하여 카페 이용이 불가함을 안내하여 드립니다 이용에 불편 드려 대단히 죄송합니다",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
+    },
+    {
+      "id": "bk_89f3174c29e96052",
+      "source_id": "gjw",
+      "facility_name": "경주월드 스노우파크",
+      "region": "경주",
+      "category": "행사·체험",
+      "title": "경주월드 이용요금 조정 안내",
+      "published_at": "2026-12-15T00:00:00+09:00",
+      "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/226",
+      "summary": "안녕하세요, 경주월드입니다. 경주월드가 지역 사회를 위한 꾸준한 나눔 실천을 인정받아, 경주시청에 경북 최초로 조성된 ‘나눔명문기업 명예의 전당’ 에 이름을 올렸습니다. 경주월드는 2021년부터 5년간 총 누적 1억 원 이상 의 성금을 경북 사랑의열매에 기탁하며 도내 취약계층 복지 증진에 앞장서 왔습니다. 이러한 공로를 바탕으로 지난 6월 사랑의열매 고액 법인 기부 프로그램인 나눔명문기업…",
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_3c97eb5e3e5124ac",
@@ -304,7 +316,7 @@
       "published_at": "2026-12-15T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/239",
       "summary": "안녕하세요, 경주월드입니다. 경주월드가 지역 사회를 위한 꾸준한 나눔 실천을 인정받아, 경주시청에 경북 최초로 조성된 ‘나눔명문기업 명예의 전당’ 에 이름을 올렸습니다. 경주월드는 2021년부터 5년간 총 누적 1억 원 이상 의 성금을 경북 사랑의열매에 기탁하며 도내 취약계층 복지 증진에 앞장서 왔습니다. 이러한 공로를 바탕으로 지난 6월 사랑의열매 고액 법인 기부 프로그램인 나눔명문기업…",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_bab8b5cb19ec1ec2",
@@ -316,7 +328,7 @@
       "published_at": "2026-12-14T10:16:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1663",
       "summary": "안녕하세요 가야랜드 엔젤파크입니다. 올해 눈썰매장 오픈 일자가 아직 결정되지 않았음을 알려드립니다. 결정 되는대로 추가 공지 하도록 하겠습니다 감사합니다.",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_3854d71dd362fc66",
@@ -328,7 +340,7 @@
       "published_at": "2026-12-14T09:53:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1662",
       "summary": "안녕하세요 가야랜드 엔젤파크입니다 평소 2개 구간씩 묶어서 운영되던 진행 방식이 회사 내부사정으로 12월 14일 오늘은 하나의 구간씩 운영됨을 안내하여드립니다 이용에 불편드려 대단히 죄송합니다 1구간 : 회전목마, 핸들보트, 콘돌스카이, 콘보이카 ​ 2구간 : 엔젤스윙, 회전그네, 스카이라이더, 청룡열차 ​ 3구간 : 미니바이킹, 해적선, 사계절썰매 ​ 4구간 : 팡팡카, 범퍼보트, 미니관…",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_e48352ba99737b90",
@@ -340,7 +352,7 @@
       "published_at": "2026-12-13T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202275_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_b9ec13fe84d0f03e",
@@ -352,7 +364,7 @@
       "published_at": "2026-12-13T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202274_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_586ddbe9c367ba34",
@@ -364,7 +376,19 @@
       "published_at": "2026-12-13T00:00:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1661",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
+    },
+    {
+      "id": "bk_ea626db4ae09d2c8",
+      "source_id": "park_kra",
+      "facility_name": "렛츠런파크 부산경남",
+      "region": "부산",
+      "category": "행사·체험",
+      "title": "<서울> 한국마사회 노사 \"과천경마공원 발전적 이전 추진\"에 의견 일치... - 정부와의 협의에 필요한 방안 마련을 위한 후속 절차 진행 -",
+      "published_at": "2026-12-12T00:00:00+09:00",
+      "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202313_1641.do?menuId=park03_park032_park0323",
+      "summary": "",
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_d005885742f2b844",
@@ -376,7 +400,7 @@
       "published_at": "2026-12-12T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202270_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_54901ac17781edb0",
@@ -388,7 +412,7 @@
       "published_at": "2026-12-12T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202271_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_51f74152f274fce7",
@@ -400,7 +424,7 @@
       "published_at": "2026-12-12T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202254_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_5189f53d401cfc08",
@@ -412,7 +436,7 @@
       "published_at": "2026-12-12T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202269_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_49b5fd62d28790d7",
@@ -424,19 +448,7 @@
       "published_at": "2026-12-12T00:00:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1660",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
-    },
-    {
-      "id": "bk_36f00e76e2f76a77",
-      "source_id": "park_kra",
-      "facility_name": "렛츠런파크 부산경남",
-      "region": "부산",
-      "category": "눈썰매·시즌",
-      "title": "[부경] 포니 포레스트 동절기 미운영 공지",
-      "published_at": "2026-12-12T00:00:00+09:00",
-      "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202252_1641.do?menuId=park03_park032_park0323",
-      "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_cc1f358f0444ac7e",
@@ -448,7 +460,7 @@
       "published_at": "2026-12-11T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202251_1641.do?menuId=park03_park032_park0323",
       "summary": "한 해 동안 한국마사회와 함께해 주셔서 감사합니다. 고객 여러분께 감사의 마음을 전하고자 전국 한국마사회 렛츠런파크와 지사에서 입장료 혜택과 연말 사은 행사를 마련했습니다. ■ 행사 기간 2026년 12월 18일(금)~27일(일) 중 금·토·일, 총 6일 ■ 입장료 혜택 전국 한국마사회 렛츠런파크 · 12월 18~20일, 25~27일 : 무료입장 전국 지사 · 12월 18~20일, 25일…",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_70c12f65aa7b6a20",
@@ -460,7 +472,7 @@
       "published_at": "2026-12-11T00:00:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1659",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_d39a415569d25eca",
@@ -472,7 +484,7 @@
       "published_at": "2026-12-10T00:00:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1658",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_8a7e45667cf5539a",
@@ -484,7 +496,7 @@
       "published_at": "2026-12-09T00:00:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1657",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_30def1220b892383",
@@ -496,7 +508,7 @@
       "published_at": "2026-12-06T00:00:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1656",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_4ed81a29984ff8f0",
@@ -508,7 +520,7 @@
       "published_at": "2026-12-05T00:00:00+09:00",
       "url": "http://www.gaya-land.com/bbs/board.php?bo_table=notice&wr_id=1655",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:01+09:00"
+      "fetched_at": "2026-12-24T16:15:29+09:00"
     },
     {
       "id": "bk_e75491f658f838c9",
@@ -520,7 +532,7 @@
       "published_at": "2026-12-04T16:38:00+09:00",
       "url": "https://www.jsjland.co.kr/bbs/board.php?bo_table=id_notice&wr_id=4",
       "summary": "눈썰매장 운영 및 이용수칙 안내 안전하고 즐거운 눈썰매장 이용을 위해 운영시간 및 이용수칙을 아래와 같이 안내드립니다. 이용객 여러분께서는 방문 전 반드시 확인해 주시기 바랍니다. ■ 운영기간 및 이용시간 운영기간 : 12월 24일 ~ 2월 28일 운영시간 : 오전 10시 ~ 오후 4시 30분 입장마감 : 오후 3시 ※ 기상 상황에 따라 조기 폐장될 수 있습니다. ■ 눈썰매 이용 기준 [튜…",
-      "fetched_at": "2026-12-24T14:03:05+09:00"
+      "fetched_at": "2026-12-24T16:15:31+09:00"
     },
     {
       "id": "bk_9bb3ea8181f79d6b",
@@ -532,7 +544,7 @@
       "published_at": "2026-11-29T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202181_1641.do?menuId=park03_park032_park0323",
       "summary": "🎄 12월 렛츠런파크, 그랑프리부터 겨울축제까지 한 해의 마무리를 함께해요! 올해도 렛츠런파크와 함께 달려주신 고객 여러분께 감사한 마음을 담아 12월에는 특별한 경주와 따뜻한 연말 이벤트를 준비했어요.🎄❄️ 그중 꼭 챙겨볼 세 가지부터 먼저 소개할게요👇 📌 12월, 이것만은 놓치지 마세요 ① 12.6.(일) 한 해의 마지막 대상경주 그랑프리(G1) 기념 무료입장 (서울·부산경남·영천·제주…",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_b339ea1102b479c3",
@@ -544,7 +556,7 @@
       "published_at": "2026-11-19T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/238",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_6c3c36f4fb266913",
@@ -556,7 +568,7 @@
       "published_at": "2026-10-29T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202019_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_a7d3fd35409e92f8",
@@ -568,7 +580,7 @@
       "published_at": "2026-10-25T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1202013_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_87464b313665f3f1",
@@ -580,7 +592,7 @@
       "published_at": "2026-09-30T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1201854_1641.do?menuId=park03_park032_park0323",
       "summary": "[더비온 2.0 다운로드 바로가기]",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_eeaca2b240d65d1d",
@@ -592,7 +604,7 @@
       "published_at": "2026-09-05T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1201741_1641.do?menuId=park03_park032_park0323",
       "summary": "[ 영천경마공원 개장 및 순회경마 (부경 경주마 → 영천이동 및 경주) 시행에 따라, 아래와 같이 부산경남경마공원 실 경주가 조정될 예정임을 알려드립니다 ] □ 영천경마공원 개장 예정일시 : 9. 11.(금) □ 순회경마 시행기간 : 9. 13.(일) ~ 12. 6.(일) 기간 중 \"일요일\" 한정 □ 부산경남경마공원 조정내용 ○ 상기 \"순회경마\" 기간 중 \"금요일\"에 한해서만 부산경남경마공…",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_44f2139023c3f595",
@@ -604,7 +616,7 @@
       "published_at": "2026-08-27T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1201655_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_1fb9a0db0731dae1",
@@ -616,7 +628,7 @@
       "published_at": "2026-07-16T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/237",
       "summary": "경주월드를 아껴주시는 고객 여러분께 최근 발생한 타임라이더 안전 사고로 심려와 불안감을 끼쳐드린 점 정중히 사과드립니다. 저희 경주월드는 '고객의 안전을 최우선으로 생각한다'는 경영 방침 아래, 한 치의 우려도 남기지 않겠다는 책임감으로 지난 7월 12일부터 16일까지 5일간 자발적 임시 휴장을 단행하고 정밀 안전 점검을 실시하였습니다. 휴장 기간 동안 진행된 합동 점검 결과와 향후 대책을…",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_04c5485435c9754c",
@@ -628,7 +640,7 @@
       "published_at": "2026-06-21T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1201321_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_bfb3be1e53cc8775",
@@ -640,7 +652,7 @@
       "published_at": "2026-04-09T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/231",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_383ed2921d2ffd59",
@@ -652,7 +664,7 @@
       "published_at": "2026-03-30T09:53:00+09:00",
       "url": "https://www.jsjland.co.kr/bbs/board.php?bo_table=id_notice&wr_id=3",
       "summary": "자수정동굴나라 홈페이지가 2026/04/06 새롭게 오픈될 예정입니다 많은 관심과 이용 부탁드립니다 감사합니다",
-      "fetched_at": "2026-12-24T14:03:05+09:00"
+      "fetched_at": "2026-12-24T16:15:31+09:00"
     },
     {
       "id": "bk_094fc399b6f3b74c",
@@ -664,7 +676,7 @@
       "published_at": "2026-03-30T09:52:00+09:00",
       "url": "https://www.jsjland.co.kr/bbs/board.php?bo_table=id_notice&wr_id=2",
       "summary": "간혹 따뜻한 기온으로 인한 눈 부족으로 눈썰매장 운영에 차질이 발생할 수 있습니다. 안전하고 즐거운 이용을 위해 일부 구간이 제한되거나 운영 시간이 조정될 수 있으니, 방문 전 참고 부탁드립니다. 고객 여러분의 너른 양해에 감사드립니다.",
-      "fetched_at": "2026-12-24T14:03:05+09:00"
+      "fetched_at": "2026-12-24T16:15:31+09:00"
     },
     {
       "id": "bk_b7879701eb62d2fa",
@@ -676,7 +688,7 @@
       "published_at": "2026-03-30T09:51:00+09:00",
       "url": "https://www.jsjland.co.kr/bbs/board.php?bo_table=id_notice&wr_id=1",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:05+09:00"
+      "fetched_at": "2026-12-24T16:15:31+09:00"
     },
     {
       "id": "bk_f962fb267d8d1a8d",
@@ -688,7 +700,7 @@
       "published_at": "2026-03-22T00:00:00+09:00",
       "url": "https://park.kra.co.kr/board/view/busan/visit/notice/1200755_1641.do?menuId=park03_park032_park0323",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:20+09:00"
+      "fetched_at": "2026-12-24T16:15:43+09:00"
     },
     {
       "id": "bk_e2e402fe0e225d97",
@@ -700,7 +712,7 @@
       "published_at": "2026-03-06T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/230",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_ea899f66e9b0e7dd",
@@ -712,7 +724,7 @@
       "published_at": "2026-02-23T00:00:00+09:00",
       "url": "https://edenvalley.co.kr/Inc_board/inc_content.asp?BoardPID=12950&GotoPage=1&ConfigPID=1&Search=&Find=",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:12+09:00"
+      "fetched_at": "2026-12-24T16:15:36+09:00"
     },
     {
       "id": "bk_43edb2aa8686b587",
@@ -724,7 +736,7 @@
       "published_at": "2026-02-19T00:00:00+09:00",
       "url": "https://edenvalley.co.kr/Inc_board/inc_content.asp?BoardPID=12949&GotoPage=1&ConfigPID=1&Search=&Find=",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:12+09:00"
+      "fetched_at": "2026-12-24T16:15:36+09:00"
     },
     {
       "id": "bk_d7f03fa67e7d9a9b",
@@ -736,7 +748,7 @@
       "published_at": "2026-02-09T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/228",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_e8f0d4446311fbfc",
@@ -748,19 +760,7 @@
       "published_at": "2025-12-20T00:00:00+09:00",
       "url": "https://edenvalley.co.kr/Inc_board/inc_content.asp?BoardPID=12944&GotoPage=1&ConfigPID=1&Search=&Find=",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:12+09:00"
-    },
-    {
-      "id": "bk_89f3174c29e96052",
-      "source_id": "gjw",
-      "facility_name": "경주월드 스노우파크",
-      "region": "경주",
-      "category": "행사·체험",
-      "title": "경주월드 이용요금 조정 안내",
-      "published_at": "2025-11-01T00:00:00+09:00",
-      "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/226",
-      "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:36+09:00"
     },
     {
       "id": "bk_a885c090a1ff1c44",
@@ -772,7 +772,7 @@
       "published_at": "2025-04-28T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/222",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_33ca26b98689bd78",
@@ -784,7 +784,7 @@
       "published_at": "2025-01-06T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/220",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_85d7bc53b4527fcf",
@@ -796,7 +796,7 @@
       "published_at": "2024-12-24T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/218",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_b78ed14290545bf7",
@@ -808,7 +808,7 @@
       "published_at": "2024-01-01T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/201",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_2df1215a3bc4db5f",
@@ -820,7 +820,7 @@
       "published_at": "2023-10-13T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/196",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_635cc8a979a9fee5",
@@ -832,7 +832,7 @@
       "published_at": "2023-09-01T00:00:00+09:00",
       "url": "https://edenvalley.co.kr/Inc_board/inc_content.asp?BoardPID=12842&GotoPage=1&ConfigPID=1&Search=&Find=",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:12+09:00"
+      "fetched_at": "2026-12-24T16:15:36+09:00"
     },
     {
       "id": "bk_d789504c0bb2017c",
@@ -844,7 +844,7 @@
       "published_at": "2023-08-30T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/193",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_a7c0a6734cc36704",
@@ -856,7 +856,7 @@
       "published_at": "2023-06-27T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/184",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_66083efde6dd880c",
@@ -868,7 +868,7 @@
       "published_at": "2023-06-23T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/183",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_811a8ca3871da316",
@@ -880,7 +880,7 @@
       "published_at": "2022-12-02T00:00:00+09:00",
       "url": "https://edenvalley.co.kr/Inc_board/inc_content.asp?BoardPID=12783&GotoPage=1&ConfigPID=1&Search=&Find=",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:12+09:00"
+      "fetched_at": "2026-12-24T16:15:36+09:00"
     },
     {
       "id": "bk_f66ab40f004bc408",
@@ -892,7 +892,7 @@
       "published_at": "2022-08-10T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/158",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_a5f8b888ffb6d8ea",
@@ -904,7 +904,7 @@
       "published_at": "2021-08-31T00:00:00+09:00",
       "url": "https://www.gjw.co.kr/Contents/contents.php?cmsNo=DD0100&bgrp&act=view/detail/118",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:15+09:00"
+      "fetched_at": "2026-12-24T16:15:39+09:00"
     },
     {
       "id": "bk_5e71214037bac0bc",
@@ -916,7 +916,7 @@
       "published_at": "2017-09-08T00:00:00+09:00",
       "url": "https://edenvalley.co.kr/Inc_board/inc_content.asp?BoardPID=11912&GotoPage=1&ConfigPID=1&Search=&Find=",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:12+09:00"
+      "fetched_at": "2026-12-24T16:15:36+09:00"
     },
     {
       "id": "bk_96763ff58db551d0",
@@ -928,7 +928,7 @@
       "published_at": "2015-12-25T00:00:00+09:00",
       "url": "https://edenvalley.co.kr/Inc_board/inc_content.asp?BoardPID=11491&GotoPage=1&ConfigPID=1&Search=&Find=",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:12+09:00"
+      "fetched_at": "2026-12-24T16:15:36+09:00"
     },
     {
       "id": "bk_6bcf3764be8f1aba",
@@ -940,7 +940,7 @@
       "published_at": "2015-05-20T00:00:00+09:00",
       "url": "https://edenvalley.co.kr/Inc_board/inc_content.asp?BoardPID=11387&GotoPage=1&ConfigPID=1&Search=&Find=",
       "summary": "",
-      "fetched_at": "2026-12-24T14:03:12+09:00"
+      "fetched_at": "2026-12-24T16:15:36+09:00"
     }
   ]
 }
