@@ -1,36 +1,43 @@
 name: 공고 자동 수집
+
 on:
-schedule:
-6시간마다 (UTC 기준 매일 00:17, 06:17, 12:17, 18:17 = KST 09:17, 15:17, 21:17, 03:17)
-•  cron: '17 */6 * * *'
-workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
 permissions:
-contents: write
+  contents: write
+
 concurrency:
-group: collect-notices
-cancel-in-progress: false
+  group: collect-notices
+  cancel-in-progress: false
+
 jobs:
-collect:
-runs-on: ubuntu-latest
-steps:
-•  name: 저장소 체크아웃
-uses: actions/checkout@v4
-•  name: Python 3.12 설치
-uses: actions/setup-python@v5
-with:
-python-version: '3.12'
-•  name: 의존성 설치
-run: pip install requests beautifulsoup4
-•  name: 공고 수집 실행
-run: python collector.py
-•  name: notices.json 변경 시 자동 커밋 & 푸시
-run: |
-git config user.name "github-actions[bot]"
-git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add data/notices.json
-if git diff --cached --quiet; then
-echo "data/notices.json 변경 없음 — 커밋 생략"
-else
-git commit -m "chore: 공고 자동 수집 $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-git push
-fi
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 의존성 설치
+        run: pip install requests beautifulsoup4
+
+      - name: 공고 수집 실행
+        run: python collector.py
+
+      - name: notices.json 변경 시 자동 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/notices.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: auto collect"
+            git push
+          fi
