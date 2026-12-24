@@ -1,11 +1,12 @@
 # 부울경 아이랑 알리미 — 1차 데이터 자동 수집기 (프로토타입)
 
-부산·경남(김해·양산)·울산·경주 지역의 **아이 체험·눈썰매 시즌·공공예약 공고**를 각 기관 공식 페이지에서 모아 하나의 표준 JSON으로 저장하는 Python 3 스크립트입니다.
+부산·경남(김해·양산)·울산·경주 지역의 **아이 체험·눈썰매 시즌·공공예약 공고**와 **시즌·할인 특집**을 모아 하나의 표준 JSON으로 저장하는 Python 3 스크립트입니다.
 이 `data/notices.json` 하나를 앱과 인스타그램/스레드 자동 발행이 같이 읽도록 설계했습니다.
 
 - 사전 조사: `reports/부울경-아이-체험-공고-데이터-수집처-조사.md`
 - 실행 스크립트: `projects/buulkyung-kids/collector.py`
 - 결과 파일: `projects/buulkyung-kids/data/notices.json`
+- 시즌·할인 특집 원본: `projects/buulkyung-kids/data/seasons.json` (수동 큐레이션, 실행 때마다 notices.json 상단에 병합)
 - 외부 의존성: **없음** (Python 3.10+ 표준 라이브러리만 사용)
 
 ---
@@ -14,10 +15,11 @@
 
 ```
 projects/buulkyung-kids/
-├── collector.py          # 수집기 본체 (소스 어댑터 12개 + 실행기)
+├── collector.py          # 수집기 본체 (소스 어댑터 12개 + 시즌·할인 특집 병합 + 실행기)
 ├── README.md
 └── data/
-    └── notices.json      # collector.py 실행 결과 (표준 스키마)
+    ├── notices.json      # collector.py 실행 결과 (표준 스키마)
+    └── seasons.json      # 시즌·할인 특집 수동 큐레이션 (collector.py가 읽어 상단에 병합)
 ```
 
 ## 2. 실행 방법
@@ -82,7 +84,8 @@ python3 projects/buulkyung-kids/collector.py
 }
 ```
 
-- `items`는 `published_at` 내림차순(최신순) 정렬입니다.
+- `items`는 `published_at` 내림차순(최신순) 정렬입니다. 단, `source_id="season_picks"` 인 시즌·할인 특집은 정렬과 별개로 항상 맨 위에 붙습니다.
+- 시즌·할인 항목에는 선택 필드 `expires_at`(ISO 8601)이 붙으며, 수집 시점에 이미 지났으면 `notices.json`에서 자동으로 빠집니다.
 - `sources`는 실행한 모든 소스의 결과입니다. `status` 값:
   - `ok` — 정상 수집
   - `skipped_timeout` — 타임아웃(네트워크 환경 문제)
@@ -115,14 +118,15 @@ python3 projects/buulkyung-kids/collector.py
 | `id` | ✔ | `bk_` + `sha1("{source_id}:{원본키}")` 앞 16자. 같은 공고는 재수집해도 같은 id. |
 | `source_id` | ✔ | 소스 식별자(4절 표) |
 | `facility_name` | ✔ | 시설·포털 이름 |
-| `region` | ✔ | `부산` / `김해` / `울산` / `경주` / `양산` / `부울경` |
-| `category` | ✔ | `눈썰매·시즌` / `공공예약` / `행사·체험` |
+| `region` | ✔ | `부산` / `김해` / `울산` / `경주` / `양산` / `부울경` / `전국`(시즌·할인 공통 혜택) |
+| `category` | ✔ | `눈썰매·시즌` / `공공예약` / `행사·체험` / `시즌·할인` |
 | `title` | ✔ | 공고 제목(태그·엔티티 정리) |
 | `published_at` | ✔ | ISO 8601, KST(+09:00). 목록에 연도가 없으면 상세 페이지 작성일로 보정. 부산 통합예약은 게시일이 없어 **신청 시작일**을 대신 넣음. |
 | `url` | ✔ | 원문 상세/목록 링크 |
 | `summary` | ✔ | 본문 텍스트에서 앞 220자 발췌. 이미지 전용 게시글은 빈 문자열 `""` (지어내지 않음). |
 | `fetched_at` | ✔ | 수집 시각(ISO 8601, KST) |
-| `extra` | 선택 | 소스별 구조화 필드. 예: 부산 통합예약 `institution`, `target`, `place`, `reception_status`, `dates`, `method`, `inquiry` / 공공 API `residualCNT` 등 |
+| `extra` | 선택 | 소스별 구조화 필드. 예: 부산 통합예약 `institution`, `target`, `place`, `reception_status`, `dates`, `method`, `inquiry` / 공공 API `residualCNT` / 시즌·할인 `brand`, `period`, `benefit`, `verified_at` |
+| `expires_at` | 선택 | 시즌·할인 항목의 혜택 종료 시각(ISO 8601, KST). 지나면 다음 수집부터 자동 제외 |
 
 ### 카테고리 분류 규칙 (`classify_category`)
 
@@ -138,6 +142,7 @@ python3 projects/buulkyung-kids/collector.py
 
 | source_id | 시설/기관 | region | 방식 | 이번 실행 |
 |---|---|---|---|---|
+| `season_picks` | 시즌·할인 특집 (수동 큐레이션) | 전국 | `data/seasons.json` 읽기 | **ok 3건** (2026-12-24 크리스마스 케이크 할인: 뚜레쥬르·파리바게뜨·배스킨라빈스) |
 | `gaya_land` | 김해 가야랜드 공지 | 김해 | Gnuboard 정적 HTML + 상세 HTML | **ok 15건** |
 | `jsjland` | 울산 자수정동굴나라 공지 | 울산 | Gnuboard 정적 HTML + 상세 HTML | **ok 4건** |
 | `edenvalley` | 양산 에덴밸리 공지 | 양산 | ASP 정적 HTML(EUC-KR) + 상세 | **ok 8건** |
@@ -153,6 +158,7 @@ python3 projects/buulkyung-kids/collector.py
 
 소스별 메모:
 
+- **season_picks**: 자동 수집 대상이 아닌 수동 큐레이션 특집입니다. `data/seasons.json`의 `items`에 항목을 추가하면 다음 수집부터 목록 상단에 반영됩니다. `expires_at`이 지난 항목은 자동 제외되며, 파일이 없거나 비어 있으면 `skipped_missing_file`/0건으로 기록되고 나머지 수집은 그대로 진행합니다. 크리스마스(2026-12-24 확인): 뚜레쥬르 네이버페이 3만원↑ 결제 시 1만 5천원 즉시 적립(12/24~25), 파리바게뜨 Npay QR 1만원 즉시 할인·해피포인트플러스 50%(12/21~25), 배스킨라빈스 해피앱 15%+Npay·카카오페이 30% 최대 40%(12/18~27).
 - **gaya_land / jsjland**: 목록 날짜가 `MM-DD`(또는 주석 안에 숨김)라서 상세 페이지의 `작성일 YY-MM-DD HH:MM`으로 연도를 확정합니다. 상세는 앞 `COLLECTOR_MAX_DETAILS`건만 가져오고, 나머지는 목록 날짜를 사용합니다.
 - **edenvalley**: EUC-KR 페이지입니다. 공지 본문이 이미지(jpg)만으로 된 글이 많아 `summary`가 빈 문자열인 경우가 있습니다.
 - **gjw**: 스노우파크 시즌 공지는 공지 게시판이 아니라 `DrValley/contents.php`가 별도 `contents.php?cmsNo=DD0100` 목록에도 “시즌/동절기” 제목(예: `동절기 주요 어트랙션 운행안내`)이 올라옵니다. 경주월드 스노우파크 페이지 자체 안내(“26/27 시즌 12월 말 오픈 예정”)는 정적 문구라 수집 대상이 아닙니다.
@@ -186,11 +192,3 @@ python3 projects/buulkyung-kids/collector.py
 - **요약 품질**: 이미지로만 게시되는 공지(경주월드·렛츠런파크·에덴밸리 다수)는 텍스트 요약이 비어 있습니다. 필요하면 OCR 또는 상세 이미지 URL 저장으로 확장할 수 있습니다.
 - **스케줄 실행**: 이 프로토타입은 수동 실행만 합니다. 주기 수집은 크론/스케줄러로 `python3 collector.py`를 돌리고 `notices.json`의 `id` 차이로 신규 공고를 판별하면 됩니다.
 - **테스트**: `python3 -m py_compile projects/buulkyung-kids/collector.py` 및 실제 실행으로 문법·동작 확인 완료.
-
-## 7. GitHub Actions 자동 수집 (이 저장소)
-
-이 저장소는 `.github/workflows/collect.yml` 로 6시간마다(`cron: '17 */6 * * *'`, UTC 00:17·06:17·12:17·18:17 = KST 09:17·15:17·21:17·03:17) `collector.py` 를 실행하고, `data/notices.json` 이 바뀌면 `github-actions[bot]` 명의로 자동 커밋·푸시합니다. 수동 실행은 저장소 **Actions → 공고 자동 수집 → Run workflow** (또는 `gh workflow run collect.yml`)입니다.
-
-- 앱이 읽는 공개 피드 URL: `https://raw.githubusercontent.com/buulkyungkids/buulkyung-kids-feed/main/data/notices.json`
-- 공공데이터포털 API 4개를 쓰려면 저장소 **Settings → Secrets and variables → Actions** 에 `DATA_GO_KR_API_KEY` 시크릿을 추가하면 됩니다. (키가 없으면 해당 4개 소스는 `skipped_no_api_key` 로 건너뛰고 나머지는 정상 수집)
-- 저장소에는 개인정보·API 키를 커밋하지 않습니다.

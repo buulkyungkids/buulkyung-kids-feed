@@ -36,6 +36,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_PATH = BASE_DIR / "data" / "notices.json"
+SEASONS_PATH = BASE_DIR / "data" / "seasons.json"
 
 KST = timezone(timedelta(hours=9))
 TIMEOUT = float(os.environ.get("COLLECTOR_TIMEOUT", "10"))
@@ -48,6 +49,7 @@ USER_AGENT = (
 CATEGORY_SEASON = "눈썰매·시즌"
 CATEGORY_RESERVE = "공공예약"
 CATEGORY_EVENT = "행사·체험"
+CATEGORY_DEAL = "시즌·할인"
 
 
 # --------------------------------------------------------------------------
@@ -1018,9 +1020,83 @@ def collect_cultureinfo_api() -> list[dict]:
 
 
 # --------------------------------------------------------------------------
+# 0) 시즌·할인 특집 — 수동 큐레이션(data/seasons.json)
+#    자동 수집기가 매번 notices.json 을 새로 쓰더라도, 크리스마스·어린이날 등
+#    시즌 할인 특집이 지워지지 않고 목록 상단에 함께 실리도록 병합한다.
+# --------------------------------------------------------------------------
+
+def collect_seasons() -> list[dict]:
+    """data/seasons.json 의 큐레이션 항목을 notices.json 표준 스키마로 변환한다.
+
+    - 파일 형식: {"items": [...]} 또는 최상위 배열.
+    - 각 항목은 notices.json 항목 스키마를 따르되, 없으면 category="시즌·할인",
+      region="전국", source_id="season_picks" 로 채운다.
+    - id 가 있으면 그대로 유지한다(앱의 즐겨찾기·새 공고 알림 기준선이 흔들리지 않게).
+    - expires_at(ISO 8601)이 지난 항목은 자동으로 뺀다.
+    - 파일이 없으면 SourceSkipped 로 기록하고 나머지 수집은 그대로 진행한다.
+    """
+    if not SEASONS_PATH.exists():
+        raise SourceSkipped(
+            f"{SEASONS_PATH.name} 파일이 없어 시즌·할인 특집을 건너뜁니다.", "missing_file"
+        )
+    try:
+        raw = json.loads(SEASONS_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        raise FetchError(f"seasons.json 읽기 실패: {e}", "parse") from e
+    rows = raw.get("items", []) if isinstance(raw, dict) else raw
+    if not isinstance(rows, list):
+        raise FetchError("seasons.json 형식 오류: items 배열이 없습니다.", "parse")
+
+    now = now_kst()
+    items: list[dict] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        title = re.sub(r"\s+", " ", str(row.get("title") or "")).strip()
+        if not title:
+            continue
+        expires_at = str(row.get("expires_at") or "").strip()
+        if expires_at:
+            try:
+                exp = datetime.fromisoformat(expires_at)
+                if exp.tzinfo is None:
+                    exp = exp.replace(tzinfo=KST)
+                if exp <= now:
+                    continue
+            except ValueError:
+                pass  # 형식이 잘못된 expires_at 은 무시하고 포함한다.
+        source_id = str(row.get("source_id") or "season_picks").strip()
+        item = build_item(
+            source_id=source_id,
+            facility_name=str(row.get("facility_name") or "시즌·할인 특집").strip(),
+            region=str(row.get("region") or "전국").strip(),
+            category=str(row.get("category") or CATEGORY_DEAL).strip(),
+            title=title,
+            published_at=str(row.get("published_at") or "").strip(),
+            url=str(row.get("url") or "").strip(),
+            summary=str(row.get("summary") or "").strip(),
+            key=str(row.get("key") or title),
+            extra=row.get("extra") if isinstance(row.get("extra"), dict) else None,
+        )
+        if str(row.get("id") or "").strip():
+            item["id"] = str(row["id"]).strip()
+        if expires_at:
+            item["expires_at"] = expires_at
+        items.append(item)
+    return items
+
+
+# --------------------------------------------------------------------------
 # 실행기
 # --------------------------------------------------------------------------
 SOURCES = [
+    {
+        "source_id": "season_picks",
+        "name": "시즌·할인 특집 (수동 큐레이션)",
+        "region": "전국",
+        "url": "https://raw.githubusercontent.com/buulkyungkids/buulkyung-kids-feed/main/data/seasons.json",
+        "collect": collect_seasons,
+    },
     {
         "source_id": "gaya_land",
         "name": "김해 가야랜드 공지사항",
@@ -1161,7 +1237,13 @@ def run() -> dict:
             }
         )
 
-    all_items.sort(key=lambda x: (x.get("published_at") or "", x.get("id") or ""), reverse=True)
+    # 시즌·할인 특집(수동 큐레이션)은 최신순 정렬과 별개로 항상 목록 상단에 둔다.
+    sort_key = lambda x: (x.get("published_at") or "", x.get("id") or "")
+    curated = [x for x in all_items if x.get("source_id") == "season_picks"]
+    collected = [x for x in all_items if x.get("source_id") != "season_picks"]
+    curated.sort(key=sort_key, reverse=True)
+    collected.sort(key=sort_key, reverse=True)
+    all_items = curated + collected
     payload = {
         "schema_version": "1.0",
         "title": "부울경 아이랑 알리미 — 1차 수집 공고",
