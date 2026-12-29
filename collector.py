@@ -37,6 +37,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_PATH = BASE_DIR / "data" / "notices.json"
 SEASONS_PATH = BASE_DIR / "data" / "seasons.json"
+OPEN_SPOTS_PATH = BASE_DIR / "data" / "opens.json"
 
 KST = timezone(timedelta(hours=9))
 TIMEOUT = float(os.environ.get("COLLECTOR_TIMEOUT", "10"))
@@ -50,6 +51,7 @@ CATEGORY_SEASON = "눈썰매·시즌"
 CATEGORY_RESERVE = "공공예약"
 CATEGORY_EVENT = "행사·체험"
 CATEGORY_DEAL = "시즌·할인"
+CATEGORY_OPEN = "새단장·개방"
 
 
 # --------------------------------------------------------------------------
@@ -1087,6 +1089,73 @@ def collect_seasons() -> list[dict]:
 
 
 # --------------------------------------------------------------------------
+# 0-1) 공공시설 새단장·무료 놀이터 오픈 — 수동 큐레이션(data/opens.json)
+#      collect_seasons()와 같은 형식·만료 처리로, 기관이 공개한 공지 내용을
+#      짧은 요약 + 원문 링크로 큐레이션해 목록 상단에 병합한다.
+# --------------------------------------------------------------------------
+
+def collect_open_spots() -> list[dict]:
+    """data/opens.json 의 큐레이션 항목을 notices.json 표준 스키마로 변환한다.
+
+    - 파일 형식: {"items": [...]} 또는 최상위 배열.
+    - 각 항목은 notices.json 항목 스키마를 따르되, 없으면 category="새단장·개방",
+      facility_name="공공시설 새단장·개방", region="부울경", source_id="open_picks" 로 채운다.
+    - id 가 있으면 그대로 유지한다(앱의 즐겨찾기·새 공고 알림 기준선이 흔들리지 않게).
+    - expires_at(ISO 8601)이 지난 항목은 자동으로 뺀다.
+    - 파일이 없으면 SourceSkipped 로 기록하고 나머지 수집은 그대로 진행한다.
+    """
+    if not OPEN_SPOTS_PATH.exists():
+        raise SourceSkipped(
+            f"{OPEN_SPOTS_PATH.name} 파일이 없어 새단장·개방 소식을 건너뜁니다.", "missing_file"
+        )
+    try:
+        raw = json.loads(OPEN_SPOTS_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        raise FetchError(f"opens.json 읽기 실패: {e}", "parse") from e
+    rows = raw.get("items", []) if isinstance(raw, dict) else raw
+    if not isinstance(rows, list):
+        raise FetchError("opens.json 형식 오류: items 배열이 없습니다.", "parse")
+
+    now = now_kst()
+    items: list[dict] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        title = re.sub(r"\s+", " ", str(row.get("title") or "")).strip()
+        if not title:
+            continue
+        expires_at = str(row.get("expires_at") or "").strip()
+        if expires_at:
+            try:
+                exp = datetime.fromisoformat(expires_at)
+                if exp.tzinfo is None:
+                    exp = exp.replace(tzinfo=KST)
+                if exp <= now:
+                    continue
+            except ValueError:
+                pass  # 형식이 잘못된 expires_at 은 무시하고 포함한다.
+        source_id = str(row.get("source_id") or "open_picks").strip()
+        item = build_item(
+            source_id=source_id,
+            facility_name=str(row.get("facility_name") or "공공시설 새단장·개방").strip(),
+            region=str(row.get("region") or "부울경").strip(),
+            category=str(row.get("category") or CATEGORY_OPEN).strip(),
+            title=title,
+            published_at=str(row.get("published_at") or "").strip(),
+            url=str(row.get("url") or "").strip(),
+            summary=str(row.get("summary") or "").strip(),
+            key=str(row.get("key") or title),
+            extra=row.get("extra") if isinstance(row.get("extra"), dict) else None,
+        )
+        if str(row.get("id") or "").strip():
+            item["id"] = str(row["id"]).strip()
+        if expires_at:
+            item["expires_at"] = expires_at
+        items.append(item)
+    return items
+
+
+# --------------------------------------------------------------------------
 # 실행기
 # --------------------------------------------------------------------------
 SOURCES = [
@@ -1096,6 +1165,13 @@ SOURCES = [
         "region": "전국",
         "url": "https://raw.githubusercontent.com/buulkyungkids/buulkyung-kids-feed/main/data/seasons.json",
         "collect": collect_seasons,
+    },
+    {
+        "source_id": "open_picks",
+        "name": "공공시설 새단장·무료 개방 (수동 큐레이션)",
+        "region": "부울경",
+        "url": "https://raw.githubusercontent.com/buulkyungkids/buulkyung-kids-feed/main/data/opens.json",
+        "collect": collect_open_spots,
     },
     {
         "source_id": "gaya_land",
@@ -1237,13 +1313,17 @@ def run() -> dict:
             }
         )
 
-    # 시즌·할인 특집(수동 큐레이션)은 최신순 정렬과 별개로 항상 목록 상단에 둔다.
+    # 수동 큐레이션(시즌·할인 특집 → 새단장·무료 개방)은 최신순 정렬과 별개로
+    # 항상 목록 상단에 둔다. 각 묶음 안에서는 최신순.
     sort_key = lambda x: (x.get("published_at") or "", x.get("id") or "")
-    curated = [x for x in all_items if x.get("source_id") == "season_picks"]
-    collected = [x for x in all_items if x.get("source_id") != "season_picks"]
-    curated.sort(key=sort_key, reverse=True)
+    season_curated = [x for x in all_items if x.get("source_id") == "season_picks"]
+    open_curated = [x for x in all_items if x.get("source_id") == "open_picks"]
+    curated_ids = {"season_picks", "open_picks"}
+    collected = [x for x in all_items if x.get("source_id") not in curated_ids]
+    season_curated.sort(key=sort_key, reverse=True)
+    open_curated.sort(key=sort_key, reverse=True)
     collected.sort(key=sort_key, reverse=True)
-    all_items = curated + collected
+    all_items = season_curated + open_curated + collected
     payload = {
         "schema_version": "1.0",
         "title": "부울경 아이랑 알리미 — 1차 수집 공고",
