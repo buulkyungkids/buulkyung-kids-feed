@@ -8,4 +8,4 @@
 | 부울경 아이랑 알리미 | https://buulkyungkids.github.io/buulkyung-kids-feed/buulkyung-kids/ |
 | 30초 두뇌오락실 | https://buulkyungkids.github.io/buulkyung-kids-feed/brain-arcade-30/ |
 
-문의 이메일: buulkyungkids@gmail.com
+문의 이메일: buulkyung.kids@gmail.com
